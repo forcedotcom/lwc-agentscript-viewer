@@ -1,0 +1,294 @@
+/*
+ * AgentScript Viewer — Syntax Highlighting Styles
+ *
+ * Token colors are derived from the canonical theme definitions in:
+ *   packages/monaco/src/theme.ts (darkThemeColors / lightThemeColors)
+ *
+ * Light theme is the default. Dark theme activates via .dark-theme class.
+ */
+
+/* ── Light theme (default) ───────────────────────────────────────── */
+
+.viewer {
+  --asv-bg: #ffffff;
+  --asv-fg: #24292f;
+  --asv-line-number: #6b7783;
+  --asv-border: #e1e4e8;
+  --asv-toolbar-bg: #f6f8fa;
+  --asv-toolbar-hover: #e1e4e8;
+  --asv-line-hover: #eef2f7;
+  --asv-keyword: #a626a4;
+  --asv-keyword-modification: #a626a4;
+  --asv-keyword-block: #0550ae;
+  --asv-keyword-blockname: #a626a4;
+  --asv-type: #0a6577;
+  --asv-function: #b45309;
+  --asv-variable: #24292f;
+  --asv-string: #a31415;
+  --asv-number: #7a3e00;
+  --asv-operator: #586069;
+  --asv-comment: #6b7783;
+  --asv-namespace: #a31415;
+  --asv-property: #111dff;
+  --asv-decorator: #a31415;
+
+  display: block;
+  position: relative;
+  background-color: var(--asv-bg);
+  color: var(--asv-fg);
+  border: 1px solid var(--asv-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family:
+    "SF Mono", "Menlo", "Monaco", "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ── Dark theme ──────────────────────────────────────────────────── */
+
+.dark-theme {
+  --asv-bg: #1e1e1e;
+  --asv-fg: #d4d4d4;
+  --asv-line-number: #858585;
+  --asv-border: #3e3e3e;
+  --asv-toolbar-bg: #252526;
+  --asv-toolbar-hover: #3e3e42;
+  --asv-line-hover: #2a2d2e;
+  --asv-keyword: #c586c0;
+  --asv-keyword-modification: #d7ba7d;
+  --asv-keyword-block: #569cd6;
+  --asv-keyword-blockname: #d7ba7d;
+  --asv-type: #4ec9b0;
+  --asv-function: #dcdcaa;
+  --asv-variable: #9cdcfe;
+  --asv-string: #ce9178;
+  --asv-number: #b5cea8;
+  --asv-operator: #d4d4d4;
+  --asv-comment: #6a9955;
+  --asv-namespace: #4ec9b0;
+  --asv-property: #d4d4d4;
+  --asv-decorator: #e06c75;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: var(--asv-toolbar-bg);
+  border-bottom: 1px solid var(--asv-border);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--asv-line-number);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.copy-button:hover {
+  background-color: var(--asv-toolbar-hover);
+  color: var(--asv-fg);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wrap-button-active {
+  background-color: #0176d3;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.wrap-button-active:hover {
+  background-color: #014486;
+  color: #ffffff;
+}
+
+.wrap-button-active:focus {
+  outline: 2px solid #0176d3;
+  outline-offset: 2px;
+}
+
+.copy-button:focus {
+  outline: 2px solid var(--asv-line-number);
+  outline-offset: 2px;
+}
+
+.button-label {
+  font-size: 12px;
+}
+
+/* ── Code container ──────────────────────────────────────────────── */
+
+.code-container {
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+.code-block {
+  margin: 0;
+  padding: 0;
+}
+
+.code-line {
+  display: flex;
+  min-height: 20px;
+  padding: 0 16px 0 0;
+}
+
+.code-line:hover {
+  background-color: var(--asv-line-hover);
+}
+
+.line-number {
+  flex-shrink: 0;
+  min-width: 4em;
+  padding: 0px 8px;
+  border-right: 1px solid var(--asv-border);
+  text-align: right;
+  color: var(--asv-line-number);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.line-content {
+  white-space: pre;
+  flex: 1;
+  min-width: 0;
+  text-indent: -2ch;
+  padding-left: 3ch;
+}
+
+/* ── Word wrap mode ─────────────────────────────────────────────── */
+/* Applied when the user toggles "Wrap". The hanging indent makes   */
+/* continuation lines visually distinct from real line breaks.      */
+
+.wrap-text .line-content {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── Token classes ───────────────────────────────────────────────── */
+/* Colors reference CSS custom properties for theme switching.       */
+/* Bold/italic are static because both themes agree on font styles.  */
+
+.token-keyword {
+  color: var(--asv-keyword);
+  font-weight: bold;
+}
+
+.token-keyword-modification {
+  color: var(--asv-keyword-modification);
+  font-weight: bold;
+  font-style: italic;
+}
+
+.token-keyword-block {
+  color: var(--asv-keyword-block);
+  font-weight: bold;
+}
+
+.token-keyword-blockname {
+  color: var(--asv-keyword-blockname);
+}
+
+.token-type {
+  color: var(--asv-type);
+}
+
+.token-function {
+  color: var(--asv-function);
+  font-weight: bold;
+}
+
+.token-variable {
+  color: var(--asv-variable);
+}
+
+.token-string {
+  color: var(--asv-string);
+}
+
+.token-number {
+  color: var(--asv-number);
+}
+
+.token-operator {
+  color: var(--asv-operator);
+}
+
+.token-comment {
+  color: var(--asv-comment);
+  font-style: italic;
+}
+
+.token-namespace {
+  color: var(--asv-namespace);
+}
+
+.token-property {
+  color: var(--asv-property);
+}
+
+.token-decorator {
+  color: var(--asv-decorator);
+}
+
+.token-default {
+  color: var(--asv-fg);
+}
+
+/* ── Empty state ─────────────────────────────────────────────────── */
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  color: var(--asv-line-number);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* ── Scrollbar styling (webkit) ──────────────────────────────────── */
+
+.code-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.code-container::-webkit-scrollbar-thumb {
+  background-color: var(--asv-border);
+  border-radius: 4px;
+}
+
+.code-container::-webkit-scrollbar-thumb:hover {
+  background-color: var(--asv-line-number);
+}
+
+.code-container::-webkit-scrollbar-track {
+  background-color: transparent;
+}

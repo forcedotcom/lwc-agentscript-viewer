@@ -1,0 +1,3 @@
+[submodule "vendor/agentscript"]
+	path = vendor/agentscript
+	url = git@github.com:salesforce/agentscript.git

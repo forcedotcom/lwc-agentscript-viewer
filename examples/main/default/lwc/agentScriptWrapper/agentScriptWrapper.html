@@ -1,0 +1,54 @@
+<template>
+  <div class="agent-wrapper">
+    <template if:true={hasAgents}>
+      <div class="tiles-container">
+        <template for:each={agentTiles} for:item="tile">
+          <div key={tile.id} class={tile.tileClass}>
+            <div
+              class="tile-header"
+              data-id={tile.id}
+              onclick={handleTileToggle}
+            >
+              <div class="tile-info">
+                <h3 class="tile-title">{tile.title}</h3>
+                <div class="tile-meta">
+                  <span class="tile-type">
+                    <lightning-icon
+                      icon-name="utility:agent_astro"
+                      size="x-small"
+                      class="type-icon"
+                    >
+                    </lightning-icon>
+                    {tile.agentType}
+                  </span>
+                </div>
+                <p class="tile-description">{tile.description}</p>
+              </div>
+              <div class="tile-actions">
+                <lightning-button-icon
+                  icon-name={tile.expandIconName}
+                  alternative-text={tile.expandAltText}
+                  variant="bare"
+                  class="expand-button"
+                >
+                </lightning-button-icon>
+              </div>
+            </div>
+            <template if:true={tile.isExpanded}>
+              <div class="tile-content">
+                <c-agentscript-viewer content={tile.content} theme="light">
+                  <!-- Actions slot is not used in this example -->
+                </c-agentscript-viewer>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </template>
+    <template if:false={hasAgents}>
+      <div class="empty-state">
+        <p>No agent scripts available</p>
+      </div>
+    </template>
+  </div>
+</template>

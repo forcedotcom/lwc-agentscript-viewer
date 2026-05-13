@@ -1,0 +1,29 @@
+{
+  "orgName": "Astro Industries",
+  "edition": "Partner Developer",
+  "features": [
+    "Chatbot",
+    "EnableSetPasswordInApi",
+    "Einstein1AIPlatform",
+    "MarketingUser"
+  ],
+  "settings": {
+    "botSettings": {
+      "enableBots": true
+    },
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    },
+    "securitySettings": {
+      "sessionSettings": {
+        "sessionTimeout": "TwelveHours"
+      }
+    },
+    "EinsteinGptSettings": {
+      "enableEinsteinGptPlatform": "true"
+    }
+  }
+}

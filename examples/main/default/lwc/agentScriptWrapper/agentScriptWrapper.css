@@ -1,0 +1,138 @@
+.agent-wrapper {
+  width: 100%;
+  padding: 1rem;
+}
+
+.tiles-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.agent-tile {
+  border: 1px solid #dddbda;
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+  transition:
+    box-shadow 0.2s ease-in-out,
+    grid-column 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.agent-tile.expanded {
+  grid-column: 1 / -1;
+  transition:
+    box-shadow 0.2s ease-in-out,
+    grid-column 0.3s ease-in-out;
+}
+
+.agent-tile:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15);
+}
+
+.tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tile-header:hover {
+  background-color: #f3f2f2;
+}
+
+.tile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tile-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #080707;
+  margin: 0 0 0.5rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tile-type {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: #706e6b;
+  padding: 0.25rem 0.5rem;
+  background-color: #f3f2f2;
+  border-radius: 0.25rem;
+}
+
+.type-icon {
+  flex-shrink: 0;
+}
+
+.tile-description {
+  font-size: 0.875rem;
+  color: #3e3e3c;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tile-actions {
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.expand-button {
+  color: #0176d3;
+}
+
+.tile-content {
+  border-top: 1px solid #dddbda;
+  padding: 0;
+  background-color: #fafaf9;
+  animation: slideDown 0.3s ease-out;
+  transform-origin: top;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 5000px;
+    transform: translateY(0);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #706e6b;
+  font-size: 1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tiles-container {
+    grid-template-columns: 1fr;
+  }
+}

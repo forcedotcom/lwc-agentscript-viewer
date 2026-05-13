@@ -1,0 +1,52 @@
+<template>
+  <div class={containerClass}>
+    <template lwc:if={hasContent}>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <lightning-button
+            variant="brand"
+            icon-name={copyIconName}
+            label={copyButtonLabel}
+            title={copyButtonLabel}
+            onclick={handleCopy}
+          ></lightning-button>
+          <slot name="actions"></slot>
+        </div>
+        <div class="toolbar-group">
+          <button
+            class={wrapButtonClass}
+            onclick={handleToggleWrap}
+            title={wrapButtonTitle}
+            aria-pressed={wrapTextString}
+            aria-label={wrapButtonAriaLabel}
+          >
+            <span class="button-label">{wrapButtonLabel}</span>
+          </button>
+        </div>
+      </div>
+      <div class="code-container">
+        <pre class="code-block"><template
+              for:each={lines}
+              for:item="line"
+            ><div key={line.key} class="code-line"><span
+                  class="line-number"
+                  >{line.lineNumber}</span
+                ><span class="line-content"><template
+                      for:each={line.tokens}
+                      for:item="token"
+                    ><span key={token.key} class={token.className}
+                        >{token.text}</span
+                      ></template
+                    ></span
+                  ></div
+              ></template
+          ></pre>
+      </div>
+    </template>
+    <template lwc:else>
+      <div class="empty-state">
+        <p>No .agent file content to display.</p>
+      </div>
+    </template>
+  </div>
+</template>
