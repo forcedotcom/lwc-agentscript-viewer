@@ -132,8 +132,8 @@ describe("c-agent-script-wrapper", () => {
     });
   });
 
-  it("displays empty state when no agents provided", () => {
-    // Arrange
+  it("falls back to demo agents when empty content is provided", () => {
+    // Arrange — App Builder often passes "" / []; demos must still render
     const element = createElement("c-agent-script-wrapper", {
       is: AgentScriptWrapper
     });
@@ -144,9 +144,10 @@ describe("c-agent-script-wrapper", () => {
 
     return Promise.resolve().then(() => {
       // Assert
+      const tiles = element.shadowRoot.querySelectorAll(".agent-tile");
+      expect(tiles.length).toBe(2);
       const emptyState = element.shadowRoot.querySelector(".empty-state");
-      expect(emptyState).not.toBeNull();
-      expect(emptyState.textContent).toContain("No agent scripts available");
+      expect(emptyState).toBeNull();
     });
   });
 

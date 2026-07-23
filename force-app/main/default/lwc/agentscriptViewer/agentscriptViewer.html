@@ -1,5 +1,12 @@
 <template>
   <div class={containerClass}>
+    <textarea
+      class="copy-helper"
+      aria-hidden="true"
+      tabindex="-1"
+      readonly
+      lwc:ref="copyHelper"
+    ></textarea>
     <template lwc:if={hasContent}>
       <div class="toolbar">
         <div class="toolbar-left">
@@ -45,7 +52,7 @@
     </template>
     <template lwc:else>
       <div class="empty-state">
-        <p>No .agent file content to display.</p>
+        <p>{emptyStateMessage}</p>
       </div>
     </template>
   </div>
