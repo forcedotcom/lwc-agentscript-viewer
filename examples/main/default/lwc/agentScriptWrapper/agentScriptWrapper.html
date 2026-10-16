@@ -36,8 +36,10 @@
             </div>
             <template if:true={tile.isExpanded}>
               <div class="tile-content">
-                <c-agentscript-viewer content={tile.content} theme="light">
-                  <!-- Actions slot is not used in this example -->
+                <c-agentscript-viewer
+                  agent-file-content={tile.content}
+                  theme="light"
+                >
                 </c-agentscript-viewer>
               </div>
             </template>

@@ -340,6 +340,25 @@ describe("c-agentscript-viewer", () => {
 
       expect(writeTextMock).toHaveBeenCalledWith(SAMPLE_CONTENT);
     });
+
+    it("falls back to execCommand when clipboard API is missing", async () => {
+      const execMock = jest.fn(() => true);
+      Object.assign(navigator, { clipboard: undefined });
+      document.execCommand = execMock;
+
+      const element = createComponent({ content: SAMPLE_CONTENT });
+      await flushPromises();
+
+      const copyButton = element.shadowRoot.querySelector(
+        "lightning-button[title='Copy']"
+      );
+      copyButton.click();
+      await flushPromises();
+
+      expect(execMock).toHaveBeenCalledWith("copy");
+      const helper = element.shadowRoot.querySelector("textarea.copy-helper");
+      expect(helper).not.toBeNull();
+    });
   });
 
   describe("content updates", () => {

@@ -3,9 +3,6 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>agentFileContent</name>
-                </componentInstanceProperties>
                 <componentName>agentScriptWrapper</componentName>
                 <identifier>c_agentScriptWrapper</identifier>
             </componentInstance>

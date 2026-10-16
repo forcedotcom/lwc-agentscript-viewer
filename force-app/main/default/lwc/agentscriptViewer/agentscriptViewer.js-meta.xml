@@ -12,7 +12,7 @@
       targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage"
     >
             <property
-        name="content"
+        name="agentFileContent"
         type="String"
         label="Agent File Content"
         description="The raw text content of an .agent file to display with syntax highlighting"
